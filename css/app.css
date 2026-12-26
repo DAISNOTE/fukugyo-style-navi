@@ -253,3 +253,6 @@ table.t.cmp td.r,table.t.cmp th.r{white-space:nowrap}
 .lk-foot .link{font-size:13px}
 .lk-foot p{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
 .lk-card .banner{margin:0 0 14px;text-align:center}
+
+/* サイドバーのない画面(初回設定・保護画面など)は、画面幅いっぱいを1列で使う。2列のままだと、広い画面で左端の240pxに押し込まれる */
+.app.solo{grid-template-columns:minmax(0,1fr)}

@@ -143,7 +143,7 @@
   /* ---------- 保護モード(壊れた・新しい版のデータは、上書きしない) ---------- */
   function protectView() {
     var future = state.source === "future";
-    return '<div class="app"><main style="padding-bottom:40px"><h1>' + (future ? "新しい版で保存されたデータがあります" : "保存されているデータを読み込めませんでした") + "</h1>" +
+    return '<div class="app solo"><main style="padding-bottom:40px"><h1>' + (future ? "新しい版で保存されたデータがあります" : "保存されているデータを読み込めませんでした") + "</h1>" +
       '<div class="banner warn" role="alert"><b>保存されているデータは、削除も上書きもしていません。</b>データを守るため、この画面では記録を保存しない状態にしています。</div>' +
       '<div class="card"><h2>状況</h2><ul style="margin:0;padding-left:20px;font-size:14px">' + (state.loadErrors.length ? state.loadErrors.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") : "<li>原因は確認できませんでした。</li>") + "</ul>" +
       (future ? '<p class="note">このツールより新しい版で保存されたデータです。ページを再読み込みするか、最新の版を開いてください。</p>' : '<p class="note">データの一部が壊れている可能性があります。書き出したファイルがあれば、内容を確認して復旧できる場合があります。</p>') + "</div>" +
@@ -163,7 +163,7 @@
     var f = state.onb.form, step = state.onb.step;
     var steps = '<div class="steps" aria-hidden="true"><span class="on"></span><span' + (step === 2 ? ' class="on"' : "") + "></span></div>";
     if (step === 1) {
-      return '<div class="app"><main style="padding-bottom:40px"><div id="banners">' + banners() + "</div>" + steps +
+      return '<div class="app solo"><main style="padding-bottom:40px"><div id="banners">' + banners() + "</div>" + steps +
         "<h1>はじめに、今の状況を教えてください</h1>" +
         '<p class="lead">入力は3つだけです(1分ほど)。数字は概算で大丈夫です。取引先・固定経費・過去の売上は、あとから必要なときに設定できます。</p>' +
         '<form class="card" data-form="onb" novalidate>' +
@@ -184,7 +184,7 @@
     var rate = C.actualRate(sales, min), req = C.requiredRate(target, avail), proj = C.projectedSales(sales, min, avail);
     var need = C.minutesNeededAtCurrentRate(target, sales, min);
     var worry = N.ISSUES.filter(function (i) { return i.key === f.worry; })[0];
-    return '<div class="app"><main style="padding-bottom:40px">' + steps + "<h1>簡易分析の結果</h1>" +
+    return '<div class="app solo"><main style="padding-bottom:40px">' + steps + "<h1>簡易分析の結果</h1>" +
       '<p class="lead">入力いただいた概算にもとづく試算です。<span class="tag est">概算</span></p>' +
       '<div class="cards two">' +
       kpi("今の時間あたり売上", rate === null ? "—" : C.yen(rate), "概算の売上 ÷ 副業に使った時間。契約上の時給ではありません") +
